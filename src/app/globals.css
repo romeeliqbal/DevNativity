@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #F8F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #F0EDF4;
+  --bg-tinted: #F5F2F8;
+
+  --text-primary: #211B26;
+  --text-secondary: #625A69;
+  --text-muted: #89818F;
+
+  --border-neutral: #E6E0EB;
+  --border-purple: #D9CDE5;
+
+  --brand-primary: #32174D;
+  --brand-secondary: #4A2B68;
+  --brand-muted: #76549A;
+  --brand-accent-text: #32174D;
+
+  --status-success: #287D68;
+  --status-success-bg: #EBF5F2;
+  --status-warning: #C58A37;
+  --status-warning-bg: #FAF3E8;
+  --status-error: #C45B62;
+  --status-error-bg: #FAEDEE;
+  --status-info: #3976B9;
+  --status-info-bg: #ECF2F9;
+
+  --shadow-xs: 0 1px 2px rgba(33, 27, 38, 0.04);
+  --shadow-sm: 0 1px 3px rgba(33, 27, 38, 0.06), 0 1px 2px rgba(33, 27, 38, 0.04);
+  --shadow-md: 0 4px 12px rgba(33, 27, 38, 0.08);
+}
+
+.dark {
+  --bg-main: #151318;
+  --bg-surface: #1C1921;
+  --bg-secondary: #24202B;
+  --bg-tinted: #282232;
+
+  --text-primary: #F2EFF5;
+  --text-secondary: #B2AAB9;
+  --text-muted: #847C8D;
+
+  --border-neutral: #2E2936;
+  --border-purple: #413552;
+
+  --brand-primary: #4A2B68;
+  --brand-secondary: #5D3980;
+  --brand-muted: #8E6BB8;
+  --brand-accent-text: #C4A8E6;
+
+  --status-success: #3EA388;
+  --status-success-bg: rgba(62, 163, 136, 0.14);
+  --status-warning: #D99B43;
+  --status-warning-bg: rgba(217, 155, 67, 0.14);
+  --status-error: #D96B72;
+  --status-error-bg: rgba(217, 107, 114, 0.14);
+  --status-info: #5A96D8;
+  --status-info-bg: rgba(90, 150, 216, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  border-color: var(--border-neutral);
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-muted);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-purple);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-muted);
+}
+
+/* React Flow overrides for DevFlow theme */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls button {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-neutral) !important;
+}
+.react-flow__controls button:hover {
+  background-color: var(--bg-secondary) !important;
+}
+.react-flow__minimap {
+  background-color: var(--bg-surface) !important;
+  border: 1px solid var(--border-neutral) !important;
+  border-radius: 6px !important;
+}
