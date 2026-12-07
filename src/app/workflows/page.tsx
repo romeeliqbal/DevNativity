@@ -306,7 +306,7 @@ export default function WorkflowsPage() {
   const selectedData = selectedNode?.data as unknown as WorkflowNodeData | undefined;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Workflow Builder"
         description="Design repeatable freelance delivery pipelines with visual nodes, checklists, and branches."
@@ -359,9 +359,9 @@ export default function WorkflowsPage() {
       />
 
       {/* Workflow Selector + Filters */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
         {/* Left List: Saved Workflows & Templates */}
-        <aside className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col max-h-[680px]">
+        <aside className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col max-h-[300px] lg:h-[584px] lg:max-h-[584px]">
           <div className="p-3 border-b border-[var(--border-neutral)] space-y-2">
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-muted)]" />
@@ -487,6 +487,7 @@ export default function WorkflowsPage() {
                 onConnect={onConnect}
                 onNodeClick={(_, node) => setSelectedNodeId(node.id)}
                 fitView
+                fitViewOptions={{ padding: 0.18 }}
                 minZoom={0.4}
                 maxZoom={1.5}
               >
@@ -497,7 +498,7 @@ export default function WorkflowsPage() {
             </div>
 
             {/* Step Inspector Panel */}
-            <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between max-h-[520px] overflow-y-auto">
+            <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between xl:h-[520px] overflow-y-auto">
               {selectedNode && selectedData ? (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">

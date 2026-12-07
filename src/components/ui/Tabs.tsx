@@ -47,7 +47,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
             {typeof tab.count === "number" && (
               <span
                 className={cn(
-                  "rounded px-1.5 py-0.2 text-[11px] font-medium",
+                  "rounded px-1.5 py-0.5 text-[11px] font-medium leading-none",
                   active
                     ? "bg-[var(--bg-tinted)] text-[var(--brand-accent-text)]"
                     : "bg-[var(--bg-secondary)] text-[var(--text-muted)]"

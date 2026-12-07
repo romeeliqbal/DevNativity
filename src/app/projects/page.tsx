@@ -100,7 +100,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="My Projects"
         description="Manage client engagements, milestones, repositories, and delivery schedules."
@@ -117,8 +117,8 @@ export default function ProjectsPage() {
 
       {/* Filter & View Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-1 flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 min-w-[200px] max-w-xs">
+        <div className="flex flex-1 flex-col sm:flex-row sm:items-center gap-2.5">
+          <div className="relative w-full sm:max-w-xs">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-muted)]" />
             <Input
               value={search}
@@ -128,29 +128,33 @@ export default function ProjectsPage() {
             />
           </div>
 
-          <Select
-            aria-label="Filter by status"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
-            <option value="All">All Statuses</option>
-            <option value="Active">Active</option>
-            <option value="In Review">In Review</option>
-            <option value="Planning">Planning</option>
-            <option value="Completed">Completed</option>
-            <option value="On Hold">On Hold</option>
-          </Select>
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
+            <Select
+              aria-label="Filter by status"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="w-full sm:w-auto"
+            >
+              <option value="All">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="In Review">In Review</option>
+              <option value="Planning">Planning</option>
+              <option value="Completed">Completed</option>
+              <option value="On Hold">On Hold</option>
+            </Select>
 
-          <Select
-            aria-label="Filter by platform"
-            value={platformFilter}
-            onChange={(e) => setPlatformFilter(e.target.value)}
-          >
-            <option value="All">All Platforms</option>
-            <option value="Upwork">Upwork</option>
-            <option value="Fiverr">Fiverr</option>
-            <option value="Direct">Direct</option>
-          </Select>
+            <Select
+              aria-label="Filter by platform"
+              value={platformFilter}
+              onChange={(e) => setPlatformFilter(e.target.value)}
+              className="w-full sm:w-auto"
+            >
+              <option value="All">All Platforms</option>
+              <option value="Upwork">Upwork</option>
+              <option value="Fiverr">Fiverr</option>
+              <option value="Direct">Direct</option>
+            </Select>
+          </div>
         </div>
 
         <div className="flex items-center rounded-md border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-0.5 self-start sm:self-auto">

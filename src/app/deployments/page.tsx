@@ -34,7 +34,7 @@ export default function DeploymentsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Deployments"
         description="Monitor hosting providers, environment health, build durations, and production URLs."
@@ -51,7 +51,7 @@ export default function DeploymentsPage() {
       />
 
       {/* Connected Hosting Providers */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           { name: "Vercel", projects: 2, status: "Operational" },
           { name: "Cloudflare Pages", projects: 1, status: "Operational" },

@@ -80,7 +80,7 @@ export default function QAPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="QA & Testing"
         description="Manage test cases, regression suites, bug reports, and saved Playwright scripts."
@@ -107,7 +107,7 @@ export default function QAPage() {
       />
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-3.5">
           <p className="text-xs text-[var(--text-secondary)]">Total Test Cases</p>
           <p className="mt-1 text-xl font-semibold text-[var(--text-primary)]">

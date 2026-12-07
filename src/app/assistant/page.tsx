@@ -152,7 +152,7 @@ export default function AssistantPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Developer Assistant"
         description="Context-aware engineering workspace for requirement analysis, code review, debugging, and documentation."
@@ -168,9 +168,9 @@ export default function AssistantPage() {
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
         {/* Saved Conversations */}
-        <aside className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col max-h-[660px]">
+        <aside className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col max-h-[240px] lg:max-h-[660px]">
           <div className="border-b border-[var(--border-neutral)] px-3.5 py-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               Saved Sessions
@@ -203,7 +203,7 @@ export default function AssistantPage() {
         </aside>
 
         {/* Main Workbench */}
-        <div className="lg:col-span-3 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col min-h-[580px] max-h-[680px]">
+        <div className="lg:col-span-3 min-w-0 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col min-h-[580px] max-h-[680px]">
           {/* Context Bar */}
           <div className="border-b border-[var(--border-neutral)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-main)]">
             <div className="flex flex-wrap items-center gap-2">

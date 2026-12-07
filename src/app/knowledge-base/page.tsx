@@ -95,7 +95,7 @@ export default function KnowledgeBasePage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Knowledge Base"
         description="Organize technical decisions, bug fixes, CLI commands, and client delivery playbooks."
@@ -163,8 +163,8 @@ export default function KnowledgeBasePage() {
         </aside>
 
         {/* Note List + Editor */}
-        <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] divide-y divide-[var(--border-neutral)] max-h-[640px] overflow-y-auto">
+        <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] divide-y divide-[var(--border-neutral)] max-h-[280px] md:max-h-[640px] overflow-y-auto">
             {filtered.length === 0 ? (
               <div className="p-6 text-center text-xs text-[var(--text-muted)]">
                 No notes match this filter.
@@ -210,12 +210,12 @@ export default function KnowledgeBasePage() {
                       </Badge>
                     ))}
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       aria-label="Favorite note"
                       onClick={() => toggleNoteFavorite(activeNote.id)}
-                      className="rounded-md border border-[var(--border-neutral)] p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-tinted)] cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-neutral)] text-[var(--text-secondary)] hover:bg-[var(--bg-tinted)] cursor-pointer"
                     >
                       <Star
                         className={`h-3.5 w-3.5 ${
@@ -246,7 +246,7 @@ export default function KnowledgeBasePage() {
                         deleteNote(activeNote.id);
                         toast({ title: "Note deleted" });
                       }}
-                      className="rounded-md border border-[var(--border-neutral)] p-1.5 text-[var(--status-error)] hover:bg-[var(--status-error-bg)] cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-neutral)] text-[var(--status-error)] hover:bg-[var(--status-error-bg)] cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

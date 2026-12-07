@@ -38,7 +38,7 @@ export default function AutomationsPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Automations"
         description="Configure event-driven triggers and scheduled actions across projects, GitHub, and QA."

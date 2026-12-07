@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
       />
 
       {/* Top Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
           { label: "Active Projects", value: activeCount, sub: "In delivery" },
           { label: "Completed Projects", value: completedCount, sub: "100% on-time" },
@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] p-4">
           <div className="mb-4">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">

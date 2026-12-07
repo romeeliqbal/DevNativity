@@ -69,7 +69,7 @@ export default function ClientsPage() {
     : [];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Clients"
         description="Manage freelance client relationships, project requirements, revisions, and delivery notes."

@@ -131,7 +131,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Key Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
             label: "Active Projects",
@@ -189,7 +189,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Main 2-column grid: Active Projects + Productivity Chart */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Active Projects Table/List */}
         <section className="xl:col-span-2 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)]">
           <div className="flex items-center justify-between border-b border-[var(--border-neutral)] px-4 py-3">
@@ -299,13 +299,19 @@ export default function DashboardPage() {
       </div>
 
       {/* Bottom 3-column grid: Activity, Snippets, Workflows */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Project Activity */}
         <section className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)]">
-          <div className="border-b border-[var(--border-neutral)] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[var(--border-neutral)] px-4 py-3">
             <h2 className="text-[15px] font-semibold text-[var(--text-primary)]">
               Recent Activity
             </h2>
+            <Link
+              href="/projects"
+              className="text-xs font-medium text-[var(--brand-accent-text)] hover:underline"
+            >
+              Projects
+            </Link>
           </div>
           <ul className="divide-y divide-[var(--border-neutral)]">
             {recentActivity.map((act) => (

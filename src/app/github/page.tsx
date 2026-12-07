@@ -27,7 +27,7 @@ export default function GitHubPage() {
   const { toast } = useToast();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="GitHub Integration"
         description="Connect your GitHub account, monitor repository sync status, and map repos to client projects."

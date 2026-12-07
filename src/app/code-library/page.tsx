@@ -117,7 +117,7 @@ export default function CodeLibraryPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         title="Code Library"
         description="Reusable patterns, database queries, auth guards, and deployment scripts with version history."
@@ -133,8 +133,8 @@ export default function CodeLibraryPage() {
       />
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative flex-1 min-w-[200px] max-w-xs">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+        <div className="relative w-full sm:w-64">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-muted)]" />
           <Input
             value={search}
@@ -143,39 +143,41 @@ export default function CodeLibraryPage() {
             className="pl-8"
           />
         </div>
-        <Select
-          aria-label="Filter by language"
-          value={langFilter}
-          onChange={(e) => setLangFilter(e.target.value)}
-        >
-          <option value="All">All Languages</option>
-          <option value="TypeScript">TypeScript</option>
-          <option value="TSX">TSX</option>
-          <option value="SQL">SQL</option>
-          <option value="Bash">Bash</option>
-          <option value="Python">Python</option>
-        </Select>
-        <Select
-          aria-label="Filter by category"
-          value={catFilter}
-          onChange={(e) => setCatFilter(e.target.value)}
-        >
-          <option value="All">All Categories</option>
-          <option value="API">API</option>
-          <option value="Auth">Auth</option>
-          <option value="UI">UI</option>
-          <option value="Database">Database</option>
-          <option value="DevOps">DevOps</option>
-          <option value="Testing">Testing</option>
-        </Select>
-        <Button
-          size="md"
-          variant={onlyFavorites ? "primary" : "outline"}
-          icon={<Star className={`h-3.5 w-3.5 ${onlyFavorites ? "fill-current" : ""}`} />}
-          onClick={() => setOnlyFavorites((v) => !v)}
-        >
-          Favorites
-        </Button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Select
+            aria-label="Filter by language"
+            value={langFilter}
+            onChange={(e) => setLangFilter(e.target.value)}
+          >
+            <option value="All">All Languages</option>
+            <option value="TypeScript">TypeScript</option>
+            <option value="TSX">TSX</option>
+            <option value="SQL">SQL</option>
+            <option value="Bash">Bash</option>
+            <option value="Python">Python</option>
+          </Select>
+          <Select
+            aria-label="Filter by category"
+            value={catFilter}
+            onChange={(e) => setCatFilter(e.target.value)}
+          >
+            <option value="All">All Categories</option>
+            <option value="API">API</option>
+            <option value="Auth">Auth</option>
+            <option value="UI">UI</option>
+            <option value="Database">Database</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Testing">Testing</option>
+          </Select>
+          <Button
+            size="md"
+            variant={onlyFavorites ? "primary" : "outline"}
+            icon={<Star className={`h-3.5 w-3.5 ${onlyFavorites ? "fill-current" : ""}`} />}
+            onClick={() => setOnlyFavorites((v) => !v)}
+          >
+            Favorites
+          </Button>
+        </div>
       </div>
 
       {filtered.length === 0 ? (
@@ -190,9 +192,9 @@ export default function CodeLibraryPage() {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           {/* Snippet List */}
-          <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] divide-y divide-[var(--border-neutral)] max-h-[640px] overflow-y-auto">
+          <div className="rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] divide-y divide-[var(--border-neutral)] max-h-[320px] lg:max-h-[640px] overflow-y-auto">
             {filtered.map((snip) => {
               const active = activeSnippet?.id === snip.id;
               return (
@@ -231,7 +233,7 @@ export default function CodeLibraryPage() {
 
           {/* Detail / Editor */}
           {activeSnippet && (
-            <div className="lg:col-span-2 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col">
+            <div className="lg:col-span-2 min-w-0 rounded-lg border border-[var(--border-neutral)] bg-[var(--bg-surface)] flex flex-col overflow-hidden">
               <div className="border-b border-[var(--border-neutral)] p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -261,7 +263,7 @@ export default function CodeLibraryPage() {
                     type="button"
                     aria-label="Toggle favorite"
                     onClick={() => toggleSnippetFavorite(activeSnippet.id)}
-                    className="rounded-md border border-[var(--border-neutral)] p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-tinted)] cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-neutral)] text-[var(--text-secondary)] hover:bg-[var(--bg-tinted)] cursor-pointer"
                   >
                     <Star
                       className={`h-3.5 w-3.5 ${
@@ -318,7 +320,7 @@ export default function CodeLibraryPage() {
                       deleteSnippet(activeSnippet.id);
                       toast({ title: "Snippet deleted" });
                     }}
-                    className="rounded-md border border-[var(--border-neutral)] p-2 text-[var(--status-error)] hover:bg-[var(--status-error-bg)] cursor-pointer"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-neutral)] text-[var(--status-error)] hover:bg-[var(--status-error-bg)] cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

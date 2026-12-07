@@ -125,6 +125,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setQuickCreateOpen(false);
+        setNotifOpen(false);
+        setProfileOpen(false);
       }
     };
     window.addEventListener("keydown", handler);
@@ -235,8 +239,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       title={collapsed && !isMobile ? item.label : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors",
-                        collapsed && !isMobile && "justify-center px-0",
+                        "flex items-center gap-2.5 rounded-md text-[13px] font-medium transition-colors",
+                        collapsed && !isMobile
+                          ? "h-9 w-9 mx-auto justify-center"
+                          : "px-2.5 py-2",
                         active
                           ? "bg-[#32174D] text-white"
                           : "text-[var(--text-secondary)] hover:bg-[var(--bg-tinted)] hover:text-[var(--text-primary)]"
@@ -301,6 +307,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Navigation Bar */}
+        {(quickCreateOpen || notifOpen || profileOpen) && (
+          <div
+            className="fixed inset-0 z-20"
+            aria-hidden="true"
+            onClick={() => {
+              setQuickCreateOpen(false);
+              setNotifOpen(false);
+              setProfileOpen(false);
+            }}
+          />
+        )}
         <header className="sticky top-0 z-30 h-14 border-b border-[var(--border-neutral)] bg-[var(--bg-surface)] px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -401,7 +418,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   setQuickCreateOpen(false);
                   setProfileOpen(false);
                 }}
-                className="relative rounded-md p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="relative inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
@@ -455,7 +472,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               aria-label="Help and shortcuts"
               onClick={() => setHelpOpen(true)}
-              className="hidden sm:inline-flex rounded-md p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
               <HelpCircle className="h-4 w-4" />
             </button>
@@ -465,7 +482,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
               onClick={toggleTheme}
-              className="rounded-md p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
               {theme === "light" ? (
                 <Moon className="h-4 w-4" />
@@ -484,12 +501,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   setNotifOpen(false);
                   setQuickCreateOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-md border border-[var(--border-neutral)] bg-[var(--bg-main)] px-2 py-1 hover:border-[var(--border-purple)] cursor-pointer"
+                className="inline-flex h-8 items-center gap-2 rounded-md border border-[var(--border-neutral)] bg-[var(--bg-main)] px-1.5 hover:border-[var(--border-purple)] cursor-pointer"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded bg-[#32174D] text-[11px] font-semibold text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded bg-[#32174D] text-[10px] font-semibold text-white">
                   RM
                 </span>
-                <span className="hidden md:inline text-xs font-medium text-[var(--text-primary)]">
+                <span className="hidden md:inline pr-1 text-xs font-medium text-[var(--text-primary)]">
                   Romee
                 </span>
               </button>
